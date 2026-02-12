@@ -1,0 +1,133 @@
+:root {
+    --primary-green: #4CAF50;
+    --accent-orange: #E67E22;
+    --text-dark: #333;
+    --bg-light: #f9f9f9;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    color: var(--text-dark);
+    background-color: #fff;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid #eee;
+}
+
+.logo { display: flex; align-items: center; font-weight: bold; font-size: 24px; color: var(--primary-green); }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: #666; font-size: 14px; }
+nav a.active { color: var(--accent-orange); border-bottom: 2px solid var(--accent-orange); }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('01.png');
+    background-size: cover;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    color: white;
+}
+
+.hero h1 { font-size: 3rem; line-height: 1.2; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+.cta-btn {
+    background: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Grids & Cards */
+.container { padding: 40px 10%; }
+.grid { display: grid; gap: 20px; margin-top: 20px; }
+.categories { grid-template-columns: repeat(4, 1fr); }
+.sellers { grid-template-columns: repeat(3, 1fr); flex: 2; }
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); }
+.card img { width: 100%; height: 180px; object-fit: cover; }
+.card p { padding: 15px; font-weight: 500; }
+
+/* Best Seller Layout */
+.best-seller-row { display: flex; gap: 40px; align-items: center; }
+.trust-badges { display: flex; gap: 20px; flex: 1; }
+.badge { text-align: center; font-size: 12px; font-weight: bold; color: var(--primary-green); }
+
+/* Footer */
+footer {
+    background: #fff;
+    padding: 50px 10%;
+    border-top: 1px solid #eee;
+    font-size: 13px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.footer-grid h4 { margin-bottom: 15px; color: #000; }
+.footer-grid ul { list-style: none; padding: 0; line-height: 2; color: #777; }
+.social-icons i { font-size: 20px; margin-right: 10px; cursor: pointer; }
+.trust-badges-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 40px 10%;
+    text-align: center;
+    background-color: #fff; /* Keeps the background clean */
+}
+
+.badge-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.badge-item img {
+    width: 80px;  /* Adjust size to match your design */
+    height: 80px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Optional: Slight zoom effect when hovering */
+.badge-item img:hover {
+    transform: scale(1.1);
+}
+
+.badge-item p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2d5a27; /* Dark green to match your AgroLink logo */
+    line-height: 1.2;
+    margin: 0;
+}
+@media (max-width: 768px) {
+    .trust-badges-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}

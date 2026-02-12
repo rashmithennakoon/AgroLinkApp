@@ -1,0 +1,138 @@
+/* Variables */
+:root {
+    --primary-green: #2d5a27;
+    --accent-orange: #E67E22;
+    --glass: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f9f9f9;
+    color: #333;
+}
+
+/* Header Styling */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo { display: flex; align-items: center; font-weight: bold; color: var(--primary-green); font-size: 22px; }
+.logo img { height: 40px; margin-right: 10px; }
+
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: #444; font-weight: 500; font-size: 14px; }
+nav a.active { color: var(--accent-orange); border-bottom: 2px solid var(--accent-orange); }
+
+/* Hero Banner */
+.about-hero {
+    height: 60vh;
+    background: url('23.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-overlay {
+    background: rgba(0,0,0,0.4);
+    padding: 50px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-overlay h1 { font-size: 3rem; margin-bottom: 10px; }
+
+/* Glassmorphism Section */
+.vision-mission-container {
+    padding: 60px 10%;
+    background: url('26.jpg') center/cover fixed; /* Lush background */
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    color: white;
+}
+
+.glass-card h2 { color: #fff; border-bottom: 2px solid var(--accent-orange); display: inline-block; }
+
+/* Objective Grid */
+.objectives-section { padding: 60px 5%; text-align: center; }
+.obj-grid { display: flex; gap: 20px; justify-content: center; margin-top: 30px; }
+.obj-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    flex: 1;
+    transition: 0.3s;
+}
+.obj-card:hover { transform: translateY(-10px); }
+.obj-card h3 { color: var(--primary-green); }
+
+/* Badges Footer */
+.trust-footer { padding: 40px 0; background: #fff; border-top: 1px solid #eee; }
+.badge-row { display: flex; justify-content: center; gap: 50px; }
+.badge { text-align: center; }
+.badge img { height: 60px; margin-bottom: 10px; }
+
+/* Buttons */
+.btn { padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+.btn.orange { background: var(--accent-orange); color: white; }
+.btn.outline { border: 2px solid white; color: white; margin-left: 15px; }
+.btn:hover { opacity: 0.8; }
+/* --- CRITICAL NAVIGATION FIX --- */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 6%;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    
+    /* These lines fix the clicking issue */
+    position: sticky; 
+    top: 0;
+    z-index: 9999; /* Higher than any other element */
+    pointer-events: auto; /* Ensures clicks are captured */
+}
+
+/* Ensure the background doesn't overlap the header */
+.page-bg, .tropical-bg, .fixed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Must be negative to stay behind everything */
+    pointer-events: none; /* Mouse clicks go through this layer */
+}
+
+/* Make links change color on hover so you know they are working */
+nav ul li a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    padding: 10px 15px;
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #E67E22; /* AgroLink Orange */
+}

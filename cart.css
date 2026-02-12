@@ -1,0 +1,46 @@
+:root {
+    --agro-green: #2d5a27;
+    --agro-orange: #E67E22;
+    --glass: rgba(255, 255, 255, 0.15);
+}
+
+body { margin: 0; font-family: 'Poppins', sans-serif; color: #fff; }
+
+/* Background */
+.page-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.page-bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); }
+
+/* Navigation */
+.main-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 6%; background: #fff; position: sticky; top: 0; z-index: 1000; }
+.logo { display: flex; align-items: center; font-weight: bold; color: var(--agro-green); font-size: 22px; }
+.nav-logo { height: 40px; margin-right: 12px; }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: #444; font-weight: 500; font-size: 14px; }
+nav a.active { color: var(--agro-orange); }
+
+/* Layout Grid */
+.cart-wrapper { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+.cart-container { display: grid; grid-template-columns: 1fr 380px; gap: 30px; }
+
+/* Dynamic Item Cards */
+.glass { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 25px; }
+.item-card { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; position: relative; }
+.item-img img { width: 100px; height: 100px; object-fit: cover; border-radius: 12px; }
+.item-info { flex: 1; }
+.item-info h3 { margin: 0; font-size: 1.2rem; }
+.specs { font-size: 0.85rem; opacity: 0.8; margin-top: 5px; }
+
+.remove-btn { background: none; border: none; color: #fff; cursor: pointer; font-size: 1.2rem; opacity: 0.6; transition: 0.3s; }
+.remove-btn:hover { color: #ff4d4d; opacity: 1; }
+
+/* Summary Sidebar */
+.summary-row { display: flex; justify-content: space-between; margin: 15px 0; }
+.grand-price { font-size: 2rem; font-weight: 800; color: #fff; }
+.btn-proceed { width: 100%; background: var(--agro-orange); color: white; border: none; padding: 18px; border-radius: 12px; font-weight: 800; cursor: pointer; margin-bottom: 12px; }
+.btn-continue { width: 100%; background: var(--agro-green); color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+
+/* Empty State Styling */
+.empty-msg { text-align: center; padding: 50px; }
+.empty-msg h2 { margin-bottom: 20px; }
+
+@media (max-width: 900px) { .cart-container { grid-template-columns: 1fr; } }

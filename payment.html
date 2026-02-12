@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment | AgroLink</title>
+    <link rel="stylesheet" href="payment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-bg"><img src="48.jpg" alt="Background"></div>
+
+    <main class="payment-container">
+        <div class="payment-card glass">
+            <h2>Confirm Your Secure Payment</h2>
+            <div class="amount-display">
+                <span id="display-total">$0.00</span>
+                <p>Total Amount</p>
+            </div>
+
+            <form id="payment-form" onsubmit="handlePayment(event)">
+                <div class="input-group">
+                    <input type="text" placeholder="Card Number" required maxlength="16">
+                    <i class="fab fa-cc-visa"></i>
+                </div>
+                
+                <input type="text" placeholder="Name on Card" required>
+                
+                <div class="row">
+                    <input type="text" placeholder="Expiry Date (MM/YY)" required maxlength="5">
+                    <input type="password" placeholder="CVV" required maxlength="3">
+                </div>
+
+                <button type="submit" class="btn-pay">PAY NOW</button>
+            </form>
+            
+            <p class="secure-text"><i class="fas fa-lock"></i> Your data is secure. Powered by PayHere (Pvt) Ltd.</p>
+        </div>
+    </main>
+
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2>Order Success!</h2>
+            <p>Thank you for your purchase. Your premium juice inquiry is being processed.</p>
+            <p>Redirecting to Home...</p>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>

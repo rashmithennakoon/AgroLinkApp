@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry Cart | AgroLink</title>
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-nav">
+        <div class="logo">
+            <span>AgroLink</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html" id="cart-link">Inquiry Cart <i class="fas fa-shopping-cart"></i></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-bg">
+        <img src="26.jpg" alt="Tropical Background">
+    </div>
+
+    <main class="cart-wrapper">
+        <h1 class="page-title">Your Inquiry Cart</h1>
+
+        <div class="cart-container">
+            <section class="cart-items" id="cart-display">
+                </section>
+
+            <aside class="order-summary glass" id="summary-panel">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Items Total</span>
+                    <span id="subtotal-val">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Estimated Export Quote</span>
+                    <span id="export-val">$75.00</span>
+                </div>
+                <div class="summary-row promo">
+                    <span><i class="fas fa-tag"></i> Bulk Inquiry Discount</span>
+                    <span class="discount">-$0.00</span>
+                </div>
+                <hr>
+                <div class="total-row">
+                    <span>Grand Total:</span>
+                    <span class="grand-price" id="grand-total-val">$0.00</span>
+                </div>
+
+                <button class="btn-proceed" onclick="window.location.href='checkout.html'">PROCEED TO INQUIRY</button>
+                <button class="btn-continue" onclick="window.location.href='products.html'">Continue Shopping</button>
+            </aside>
+        </div>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>

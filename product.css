@@ -1,0 +1,96 @@
+:root {
+    --agro-green: #2d5a27;
+    --agro-orange: #E67E22;
+    --glass: rgba(255, 255, 255, 0.15);
+}
+
+body { margin: 0; font-family: 'Poppins', sans-serif; color: white; }
+
+/* Background */
+.page-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.page-bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+
+/* Header Fix */
+.main-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 6%; background: #fff; position: sticky; top: 0; z-index: 1000; }
+.logo { display: flex; align-items: center; font-weight: bold; color: var(--agro-green); font-size: 22px; }
+.nav-logo { height: 40px; margin-right: 10px; }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: #444; font-weight: 500; font-size: 14px; }
+nav a.active { color: var(--agro-orange); border-bottom: 2px solid var(--agro-orange); }
+
+/* Layout */
+.product-detail-container { max-width: 1200px; margin: 40px auto; padding: 20px; }
+.glass { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; padding: 40px; }
+.product-glass-card { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; }
+
+/* Gallery */
+.main-img-wrap img { width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.thumbnails { display: flex; gap: 15px; margin-top: 20px; }
+.thumbnails img { width: 80px; height: 80px; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
+.thumbnails img:hover { border-color: var(--agro-orange); }
+
+/* Info Panel */
+.export-tag { background: var(--agro-green); padding: 5px 15px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+h1 { font-size: 2.5rem; margin: 15px 0 5px; }
+.sub-heading { opacity: 0.8; font-size: 1.1rem; margin-bottom: 25px; }
+
+.pricing-box { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; margin-bottom: 30px; }
+.price-tag { display: block; font-size: 1.4rem; }
+.price-tag strong { color: #ffcc00; font-size: 2rem; }
+.min-order { display: block; opacity: 0.7; font-size: 0.9rem; }
+
+.action-btns { display: flex; gap: 15px; margin-bottom: 40px; }
+.btn { flex: 1; padding: 15px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.btn-inquire { background: var(--agro-green); color: white; }
+.btn-cart { background: var(--agro-orange); color: white; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+/* Tabs Styling */
+.tab-header { display: flex; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 20px; }
+.tab-btn { background: none; border: none; color: rgba(255,255,255,0.6); padding: 10px 0; cursor: pointer; font-size: 14px; }
+.tab-btn.active { color: white; border-bottom: 2px solid var(--agro-orange); }
+.tab-content { display: none; line-height: 1.6; animation: fadeIn 0.5s; }
+.tab-content.active { display: block; }
+
+.icon-row { display: flex; gap: 20px; margin-top: 15px; font-size: 0.9rem; }
+.icon-row i { color: #4ade80; }
+
+/* Success Toast Notification */
+.cart-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2d5a27; /* AgroLink Green */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.5s ease;
+    transition: opacity 0.5s;
+}
+
+/* Cart Counter Badge in Header */
+.cart-count {
+    background: #E67E22; /* AgroLink Orange */
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    position: relative;
+    top: -10px;
+    right: 5px;
+    font-weight: bold;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 900px) { .product-glass-card { grid-template-columns: 1fr; } }

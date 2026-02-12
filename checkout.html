@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | AgroLink</title>
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-nav">
+        <div class="logo">
+            
+            <span>AgroLink</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html">Inquiry Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-bg">
+        <img src="44.jpg" alt="Tropical Background">
+    </div>
+
+    <main class="checkout-wrapper">
+        <div class="checkout-grid">
+            
+            <section class="checkout-column glass">
+                <h2><i class="fas fa-shipping-fast"></i> Delivery Address</h2>
+                <div class="form-group">
+                    <input type="text" id="cust-name" placeholder="Full Name" class="input-field" required>
+                    <input type="text" id="cust-address" placeholder="Street Address" class="input-field" required>
+                    <input type="text" id="cust-city" placeholder="City" class="input-field" required>
+                    <input type="text" id="cust-country" placeholder="Country" class="input-field" required>
+                    <input type="tel" id="cust-phone" placeholder="Telephone Number" class="input-field" required>
+                    <textarea id="cust-notes" placeholder="Delivery Instructions (e.g. 'Leave at gate')" class="input-field"></textarea>
+                </div>
+            </section>
+
+            <section class="checkout-column glass">
+                <h2><i class="fas fa-wallet"></i> Payment Method</h2>
+                <div class="payment-selection">
+                    <div class="card-payment-option active">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Card Payment</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="checkout-column glass">
+                <h2>Order Summary</h2>
+                <div id="checkout-items" class="summary-items">
+                    </div>
+
+                <div class="promo-box">
+                    <input type="text" placeholder="Promo Code" class="input-field small">
+                    <button class="btn-apply">Apply</button>
+                </div>
+
+                <div class="totals">
+                    <div class="row"><span>Subtotal</span> <span id="subtotal">$0.00</span></div>
+                    <div class="row"><span>Delivery Fee</span> <span>$2.00</span></div>
+                    <hr>
+                    <div class="row grand-total"><span>Grand Total</span> <span id="total">$0.00</span></div>
+                </div>
+
+                <button class="btn-confirm" onclick="confirmOrder()">CONFIRM ORDER</button>
+            </aside>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    
+    <script src="checkout.js"></script>
+</body>
+</html>

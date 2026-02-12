@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Mango Juice | AgroLink</title>
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-nav">
+        <div class="logo">
+            <span>AgroLink</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html" id="cart-link">Inquiry Cart <i class="fas fa-shopping-cart"></i></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-bg">
+        <img src="18.jpg" alt="Banana Leaves Background">
+    </div>
+
+    <main class="product-detail-container">
+        <div class="product-glass-card glass">
+            
+            <div class="product-gallery">
+                <div class="main-img-wrap">
+                    <img src="17.jpg" id="main-product-img" alt="Premium Mango Juice">
+                </div>
+                <div class="thumbnails">
+                    <img src="19.jpg" onclick="changeImg(this.src)" alt="Thumb 1">
+                    <img src="21.jpg" onclick="changeImg(this.src)" alt="Thumb 2">
+                </div>
+            </div>
+
+            <div class="product-info-panel">
+                <span class="export-tag">Export Grade</span>
+                <h1>Premium Mango Juice Concentrate – 100%</h1>
+                <p class="sub-heading">100% Natural, Export Grade Sri Lankan Mangoes</p>
+                
+                <div class="pricing-box">
+                    <span class="price-tag">Starting from <strong>$8.50</strong> per 100 g</span>
+                    <span class="min-order">Min. Order 100 g</span>
+                </div>
+
+                <div class="action-btns">
+                    <button class="btn btn-inquire">Inquire Now</button>
+                    <button class="btn btn-cart" onclick="addToCart('Premium Mango Juice', 8.50, 'image/mango-juice-large.jpg', '500kg Min')">
+                        Add to Inquiry Cart
+                    </button>
+                </div>
+
+                <div class="tabs-container">
+                    <div class="tab-header">
+                        <button class="tab-btn active" onclick="openTab(event, 'desc')">Description</button>
+                        <button class="tab-btn" onclick="openTab(event, 'ingred')">Ingredients</button>
+                        <button class="tab-btn" onclick="openTab(event, 'nutri')">Nutritional Facts</button>
+                        <button class="tab-btn" onclick="openTab(event, 'certs')">Certifications</button>
+                    </div>
+
+                    <div id="desc" class="tab-content active">
+                        <p>Our premium mango concentrate is extracted from the finest varieties grown in Sri Lanka. Processed using cold-press technology to maintain nutritional integrity.</p>
+                        <div class="icon-row">
+                            <span><i class="fas fa-leaf"></i> Organic</span>
+                            <span><i class="fas fa-check-circle"></i> ISO Certified</span>
+                            <span><i class="fas fa-certificate"></i> Halal</span>
+                        </div>
+                    </div>
+
+                    <div id="ingred" class="tab-content">
+                        <p>100% Pure Sri Lankan Mango Pulp, Natural Fruit Pectin, Ascorbic Acid (Vitamin C). No artificial colors or preservatives.</p>
+                    </div>
+
+                    <div id="nutri" class="tab-content">
+                        <p><strong>Calories:</strong> 60 kcal per 100g<br><strong>Vitamin C:</strong> High Source<br><strong>Potassium:</strong> 168mg</p>
+                    </div>
+
+                    <div id="certs" class="tab-content">
+                        <p>Certified Organic (EU/USDA), ISO 22000, and HACCP compliant to ensure safe long-distance transport.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="product.js"></script>
+</body>
+</html>
